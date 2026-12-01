@@ -24,7 +24,7 @@
   "invite_line": "Together with our families",
   "quote": "",
   "hosts": "Every little moment led us here...",
-  "monogram": "SK",
+  "monogram": "#sikav",
   "events": [
     {
       "type": "reception",
@@ -122,7 +122,7 @@
   "rsvp": {
     "enabled": false
   },
-  "hashtag": "#SivaKavya",
+  "hashtag": "#sikav",
   "music": {
     "enabled": true
   }

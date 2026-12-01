@@ -1004,7 +1004,7 @@ button {
   outline: 2px dashed color-mix(in srgb, var(--ink) 35%, transparent);
   outline-offset: -6px;
   transform: rotate(6deg);
-  font: 700 22px/1 "Caveat";
+  font: 700 20px/1 "Caveat";
   color: var(--accent);
   padding: 6px;
   text-align: center;
