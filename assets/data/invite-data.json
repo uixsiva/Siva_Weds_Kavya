@@ -1,0 +1,129 @@
+{
+  "schema_version": 1,
+  "template": "promenade",
+  "language": "en",
+  "theme": {
+    "palette": "gulmohar"
+  },
+  "couple": {
+    "partner1": {
+      "name": "Siva",
+      "full_name": "Sivabalan",
+      "parents": "",
+      "role": "groom"
+    },
+    "partner2": {
+      "name": "Kavya",
+      "full_name": "Kavya Dharshini",
+      "parents": "",
+      "role": "bride"
+    }
+  },
+  "blessing": "",
+  "blessing_note": "With the blessings of our elders",
+  "invite_line": "Together with our families",
+  "quote": "",
+  "hosts": "Every little moment led us here...",
+  "monogram": "SK",
+  "events": [
+    {
+      "type": "reception",
+      "name": "Reception",
+      "date": "2026-12-13",
+      "time": "19:00",
+      "end_time": "",
+      "venue": "R.S.T Selva Tamilarasi Mahal",
+      "address": "Matharai, Theni Main Road, Usilampatti, Tamil Nadu – 625532.",
+      "map_url": "https://maps.app.goo.gl/5qy31ygndRwhYZc17",
+      "description": "",
+      "dress_code": ""
+    },
+    {
+      "type": "wedding",
+      "name": "Wedding",
+      "date": "2026-12-14",
+      "time": "09:15",
+      "end_time": "",
+      "venue": "R.S.T Selva Tamilarasi Mahal",
+      "address": "Matharai, Theni Main Road, Usilampatti, Tamil Nadu – 625532.",
+      "map_url": "https://maps.app.goo.gl/5qy31ygndRwhYZc17",
+      "description": "",
+      "dress_code": ""
+    },
+    {
+      "type": "other",
+      "name": "Maruveetu Ceremony",
+      "date": "2026-12-17",
+      "time": "13:00",
+      "end_time": "",
+      "venue": "Anugraham Mahal",
+      "address": "TRMS Compound St, Usilampatti, Tamil Nadu 625532",
+      "map_url": "https://maps.app.goo.gl/s2RaFhHiB5ExS97HA",
+      "description": "",
+      "dress_code": ""
+    }
+  ],
+  "story": {
+    "title": "The Story of Us ❤️",
+    "items": [
+      {
+        "title": "A Day at Meenakshi Amman Temple",
+        "date_label": "OUR FIRST DATE",
+        "text": "Our first outing together, filled with smiles, happiness, and a beautiful memory to cherish forever. ❤️",
+        "photo": "assets/images/story-1.jpg"
+      },
+      {
+        "title": "The Day She Said Yes!",
+        "date_label": "AUGUST 27 – OUR ENGAGEMENT 💍",
+        "text": "On August 27, she happily said yes to my proposal, and we got engaged. A beautiful moment that marked the beginning of our forever! ❤️",
+        "photo": "assets/images/story-2.jpg"
+      },
+      {
+        "title": "An Unexpected Date at CDR Mall",
+        "date_label": "OUR LITTLE SECRET DATE ❤️",
+        "text": "Skipping work for a secret date at CDR Mall! Full of excitement, thrill, and unforgettable moments together. 💕",
+        "photo": "assets/images/story-3.jpg"
+      }
+    ]
+  },
+  "photos": {
+    "couple": "",
+    "gallery": [
+      {
+        "url": "assets/images/moment-bus.jpg",
+        "caption": "Our first government bus ride together from Periyar to MGR Bus Stand! ❤️"
+      },
+      {
+        "url": "assets/images/moment-elevator.jpg",
+        "caption": "A sweet elevator mirror selfie at Germanus Hotel!"
+      },
+      {
+        "url": "assets/images/moment-shopping.jpg",
+        "caption": "Wedding shopping mirror selfie at Kanchipuram Wedding Collection!"
+      },
+      {
+        "url": "assets/images/moment-dosa.jpg",
+        "caption": "Our little roadside date with delicious podi dosa!"
+      },
+      {
+        "url": "assets/images/moment-walk.jpg",
+        "caption": "A lovely street walk together, making little memories!"
+      },
+      {
+        "url": "assets/images/moment-waffle.jpg",
+        "caption": "A sweet waffle date together at Theppakulam!"
+      },
+      {
+        "url": "assets/images/moment-skoda.jpg",
+        "caption": "A beautiful ride together in our German Horse. ❤️🚘"
+      }
+    ]
+  },
+  "rsvp": {
+    "enabled": false
+  },
+  "hashtag": "#SivaKavya",
+  "music": {
+    "enabled": true
+  }
+}

@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f6c9a4">
+  <title>Siva &amp; Kavya · Wedding Invitation</title>
+  <meta name="description"
+    content="Wedding celebration invitation of Siva &amp; Kavya. Join us on 14 December 2026 at R.S.T Selva Tamilarasi Mahal, Usilampatti.">
+
+  <!-- Preload Critical Assets -->
+  <link rel="preload" href="assets/images/promenade.webp" as="image">
+  <link rel="preload" href="assets/images/body-g1.png" as="image">
+  <link rel="preload" href="assets/images/body-b1.png" as="image">
+  <link rel="preload" href="assets/fonts/caveat-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+
+  <!-- Favicon -->
+  <link rel="icon"
+    href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%F0%9F%9B%BA%3C/text%3E%3C/svg%3E">
+
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="assets/css/blocks.css">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+  <div id="app">
+
+    <!-- HERO / INTRO: The Promenade Scene -->
+    <section id="hero" class="street" aria-label="Save the date">
+      <div class="sky-bg" aria-hidden="true"></div>
+      <div class="petals" id="petals" aria-hidden="true"></div>
+
+      <p class="kick" id="kick"><span id="kickTxt"></span><small data-t="newsFrom"></small></p>
+      <div class="sky" id="sky">
+        <p class="std" data-t="saveDate"></p>
+        <h1 class="names"><span data-f="p1"></span> <em>&amp;</em> <span data-f="p2"></span></h1>
+        <p class="typed" id="typed"></p>
+        <p class="h-date" data-f="mainDate" data-opt=""></p>
+        <p class="h-venue" id="hVenue" hidden></p>
+      </div>
+
+      <div class="couple" id="couple" data-mood="0">
+        <!-- Bride: body + swappable expressions + sign -->
+        <div class="who g">
+          <img class="body" src="assets/images/body-g1.png" alt="Bride" width="686" height="960" decoding="async">
+          <span class="mood" aria-hidden="true">
+            <img src="assets/images/1a.png" data-m="0" class="on" alt="" width="240" height="206" decoding="async">
+            <img src="assets/images/2a.png" data-m="1" alt="" width="240" height="206" decoding="async">
+            <img src="assets/images/3a.png" data-m="2" alt="" width="240" height="206" decoding="async">
+            <img src="assets/images/4a.png" data-m="3" alt="" width="240" height="206" decoding="async">
+          </span>
+          <span class="cue" id="cueG" aria-hidden="true"></span>
+          <button class="sign l" id="signL" type="button" aria-label="Our story"><span class="face"><b id="sl"></b></span></button>
+        </div>
+
+        <!-- Groom: body + swappable expressions + sign -->
+        <div class="who b">
+          <img class="body" src="assets/images/body-b1.png" alt="Groom" width="686" height="960" decoding="async">
+          <span class="mood" aria-hidden="true">
+            <img src="assets/images/1.png" data-m="0" class="on" alt="" width="271" height="263" decoding="async">
+            <img src="assets/images/2.png" data-m="1" alt="" width="271" height="263" decoding="async">
+            <img src="assets/images/3.png" data-m="2" alt="" width="271" height="263" decoding="async">
+            <img src="assets/images/4.png" data-m="3" alt="" width="271" height="263" decoding="async">
+          </span>
+          <span class="cue" id="cueB" aria-hidden="true"></span>
+          <button class="sign r" id="signR" type="button" tabindex="-1" aria-hidden="true"><span class="face"><b
+                id="sr"></b></span></button>
+        </div>
+        <span class="hearts" aria-hidden="true"><i>♥</i><i>♥</i><i>♥</i></span>
+      </div>
+
+      <div class="auto" id="auto" aria-hidden="true">
+        <img src="assets/images/auto.webp" alt="Rickshaw" width="500" height="382">
+        <span class="puff"></span><span class="puff p2"></span>
+        <span class="honk" id="honk">pom pom!</span>
+      </div>
+
+      <p class="tap-hint" id="tapHint"><span class="hand" aria-hidden="true">👆</span> <span data-t="tapSigns"></span>
+      </p>
+      <button class="replay" id="replay" type="button" hidden><span aria-hidden="true">↺</span> <span
+          data-t="replay">Play again</span></button>
+      <p class="scroll-hint" id="scrollHint" hidden><span data-t="followRoute">Follow the route</span><i aria-hidden="true"></i></p>
+    </section>
+
+    <main id="main">
+      <!-- Invitation Postcard -->
+      <section class="sec" id="invite">
+        <article class="postcard reveal">
+          <span class="stamp" aria-hidden="true"><span data-f="monogram"></span></span>
+          <p class="pc-bless" data-f="blessing" data-opt=""></p>
+          <p class="pc-note" data-f="blessingNote"></p>
+          <figure class="polaroid" id="couplePhoto" hidden><img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'/%3E" alt="" loading="lazy" decoding="async">
+            <figcaption data-f="couple"></figcaption>
+          </figure>
+          <div class="families" id="families"></div>
+          <p class="pc-lead" data-t="inviteYou"></p>
+          <div class="pc-when" id="mainWhen"></div>
+          <p class="pc-quote" data-f="quote" data-opt=""></p>
+          <p class="pc-line" data-f="inviteLine"></p>
+        </article>
+      </section>
+
+      <!-- Countdown Section -->
+      <section class="sec" id="cdSec">
+        <h2 class="title reveal" data-t="comingSoon">The countdown</h2>
+        <div class="cd-row reveal" id="cd"></div>
+        <p class="cd-date reveal" data-f="mainDateTime"></p>
+      </section>
+
+      <!-- Route: Events as Stops -->
+      <section class="sec" id="route">
+        <h2 class="title reveal" data-t="theRoute">The itinerary</h2>
+        <p class="sub reveal" data-t="routeSub"></p>
+        <div class="road" id="road">
+          <div class="lane" aria-hidden="true"><i class="fill" id="laneFill"></i></div>
+          <div class="mini" id="mini" aria-hidden="true"><img src="assets/images/auto.webp" alt="" width="500"
+              height="382"></div>
+          <ol class="stops" id="stops"></ol>
+        </div>
+      </section>
+
+      <!-- Story Section -->
+      <section class="sec" id="story">
+        <h2 class="title reveal" data-f="storyTitle">Our Story</h2>
+        <div class="cards" id="storyList"></div>
+      </section>
+
+      <!-- Gallery Section -->
+      <section class="sec" id="gallery">
+        <h2 class="title reveal" data-t="ourMoments">Beautiful Moments</h2>
+        <div class="line" aria-hidden="true"></div>
+        <div class="pins" id="galleryGrid"></div>
+      </section>
+
+      <!-- Venue Section -->
+      <section class="sec" id="venue">
+        <h2 class="title reveal" data-t="whereGather">Where we gather</h2>
+        <div class="signs" id="venueList"></div>
+      </section>
+
+      <!-- RSVP Section -->
+      <section class="sec" id="rsvp">
+        <div class="board reveal">
+          <h2 class="title" data-t="rsvpTitle">Will you join us?</h2>
+          <p class="sub" data-t="rsvpSub"></p>
+          <div id="rsvpMount"></div>
+        </div>
+      </section>
+
+      <!-- Finale: Promenade at Night -->
+      <section id="finale" class="street night" aria-label="See you there">
+        <div class="sky-bg" aria-hidden="true"></div>
+        <div class="lights" aria-hidden="true"></div>
+        <div class="sky end">
+          <p class="std" data-t="seeYou">See you there</p>
+          <p class="names sm"><span data-f="p1"></span> <em>&amp;</em> <span data-f="p2"></span></p>
+          <p class="hash" data-f="hashtag" data-opt=""></p>
+        </div>
+        <div class="couple" id="couple2" data-mood="3">
+          <div class="who g">
+            <img class="body" src="assets/images/body-g1.png" alt="Bride" width="686" height="960" loading="lazy"
+              decoding="async">
+            <span class="mood" aria-hidden="true"><img src="assets/images/4a.png" data-m="3" class="on" alt=""
+                width="240" height="206" decoding="async" loading="lazy"></span>
+            <span class="sign l"><span class="face"><b data-t="seeYouSign1"></b></span></span>
+          </div>
+          <div class="who b">
+            <img class="body" src="assets/images/body-b1.png" alt="Groom" width="686" height="960" loading="lazy"
+              decoding="async">
+            <span class="mood" aria-hidden="true"><img src="assets/images/4.png" data-m="3" class="on" alt=""
+                width="271" height="263" decoding="async" loading="lazy"></span>
+            <span class="sign r"><span class="face"><b data-t="seeYouSign2"></b></span></span>
+          </div>
+        </div>
+        <div class="auto parked" id="auto2" aria-hidden="true"><img src="assets/images/auto.webp" alt="Rickshaw"
+            width="500" height="382" loading="lazy"></div>
+        <footer class="credits">
+          <p id="crHostsT"><span data-f="hosts">Every little moment led us here...</span></p>
+          <p class="cr-music">“Uyirey” · Violin Instrumental</p>
+          <p class="cr-brand"><span>MADE WITH ❤️ SHARED WITH LOVE</span></p>
+        </footer>
+      </section>
+    </main>
+  </div>
+
+  <!-- Music Play/Pause Button -->
+  <button id="music" class="ib-music" type="button" aria-label="Music" hidden><span
+      class="bars"><i></i><i></i><i></i><i></i></span></button>
+
+  <!-- Scripts in proper dependency order -->
+  <script src="assets/js/photo-url.js?v=3"></script>
+  <script src="assets/js/kit.js?v=3"></script>
+  <script src="assets/js/blocks.js?v=3"></script>
+  <script src="assets/js/app.js?v=3"></script>
+
+</body>
+
+</html>
