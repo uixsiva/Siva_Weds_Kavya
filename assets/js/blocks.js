@@ -155,18 +155,23 @@
     var map = Kit.mapUrl(e);
     if (map && o.map !== false) { var a = el('a', { class: 'ib-btn', href: map, target: '_blank', rel: 'noopener' }, [B.icon('pin'), o.mapLabel || t('viewMap')]); row.appendChild(a); }
     var ics = Kit.icsUrl(e);
-    var gcal = Kit.googleCalUrl ? Kit.googleCalUrl(e) : '';
-    if (ics && o.cal !== false) {
-      var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent || '') && !window.MSStream;
+    var gcalWeb = Kit.googleCalUrl ? Kit.googleCalUrl(e) : '';
+    if ((gcalWeb || ics) && o.cal !== false) {
+      var ua = navigator.userAgent || '';
+      var isAndroid = /Android/i.test(ua);
+      var supportsAndroidIntent = isAndroid && !/Firefox|Instagram|FBAN|FBAV|Line|Snapchat/i.test(ua);
+      var href = gcalWeb || ics;
+      var target = '_blank';
+      if (supportsAndroidIntent && Kit.googleCalAndroidIntentUrl) {
+        href = Kit.googleCalAndroidIntentUrl(e) || href;
+        target = '_self';
+      }
       var calA = el('a', {
         class: 'ib-btn',
-        href: isIOS ? ics : (gcal || ics),
-        target: isIOS ? '_self' : '_blank',
+        href: href,
+        target: target,
         rel: 'noopener'
       }, [B.icon('cal'), t('addCalendar')]);
-      if (isIOS) {
-        calA.setAttribute('download', (e.name || 'event').replace(/[^\w-]+/g, '-') + '.ics');
-      }
       row.appendChild(calA);
     }
     return row.children.length ? row : null;

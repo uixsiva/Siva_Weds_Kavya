@@ -704,10 +704,10 @@
     return 'data:text/calendar;charset=utf-8,' + encodeURIComponent(lines.join('\r\n'));
   };
 
-  /** Direct Google Calendar URL (opens Google Calendar App natively on Android & web on Desktop). */
-  Kit.googleCalUrl = function (e) {
-    var d = parseDate(e.date);
-    if (!d) return '';
+  /** Shared Google Calendar event metadata + IST timing builder. */
+  function calEventInfo(e) {
+    var d = parseDate(e && e.date);
+    if (!d) return null;
     var ymd = e.date.replace(/-/g, '');
     var t = function (hm) { return hm ? hm.replace(':', '') + '00' : ''; };
     var start = e.time ? ymd + 'T' + t(e.time) : ymd;
@@ -717,10 +717,55 @@
     else end = ymd;
     var coupleName = (Kit.data && Kit.data.couple) ? Kit.data.couple : 'Siva & Kavya';
     var evName = e.name || 'Wedding Celebration';
-    var title = encodeURIComponent(evName + ' · ' + coupleName);
-    var loc = encodeURIComponent([e.venue, e.address].filter(Boolean).join(', '));
-    var details = encodeURIComponent((e.description ? e.description + '\n\n' : '') + 'Wedding celebration of ' + coupleName + (e.venue ? ' at ' + e.venue : ''));
-    return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + title + '&dates=' + start + '/' + end + '&location=' + loc + '&details=' + details;
+    var title = evName + ' · ' + coupleName;
+    var loc = [e.venue, e.address].filter(Boolean).join(', ');
+    var details = (e.description ? e.description + '\n\n' : '') + 'Wedding celebration of ' + coupleName + (e.venue ? ' at ' + e.venue : '');
+    var beginMs = e.time ? Date.parse(e.date + 'T' + e.time + ':00+05:30') : Date.parse(e.date + 'T00:00:00+05:30');
+    var endMs = (e.time && e.end_time)
+      ? Date.parse(e.date + 'T' + e.end_time + ':00+05:30')
+      : (e.time ? beginMs + 3 * 60 * 60 * 1000 : beginMs + 24 * 60 * 60 * 1000);
+    if (endMs < beginMs) endMs += 24 * 60 * 60 * 1000;
+    return {
+      start: start, end: end, hasTime: !!e.time,
+      beginMs: beginMs, endMs: endMs,
+      title: title, loc: loc, details: details
+    };
+  }
+
+  /** Direct Google Calendar web URL (also supports iOS/Android App Links & web fallback). */
+  Kit.googleCalUrl = function (e) {
+    var info = calEventInfo(e);
+    if (!info) return '';
+    return 'https://calendar.google.com/calendar/render?action=TEMPLATE'
+      + '&text=' + encodeURIComponent(info.title)
+      + '&dates=' + info.start + '/' + info.end
+      + (info.hasTime ? '&ctz=Asia%2FKolkata' : '')
+      + '&location=' + encodeURIComponent(info.loc)
+      + '&details=' + encodeURIComponent(info.details);
+  };
+
+  /** Android Intent URI opening the Google Calendar app directly, with web fallback if not installed. */
+  Kit.googleCalAndroidIntentUrl = function (e) {
+    var info = calEventInfo(e);
+    var webUrl = Kit.googleCalUrl(e);
+    if (!info || !webUrl || isNaN(info.beginMs) || isNaN(info.endMs)) return webUrl;
+    var parts = [
+      'intent:#Intent',
+      'action=android.intent.action.INSERT',
+      'type=vnd.android.cursor.item/event',
+      'package=com.google.android.calendar',
+      'l.beginTime=' + info.beginMs,
+      'l.endTime=' + info.endMs
+    ];
+    if (!info.hasTime) parts.push('B.allDay=true');
+    parts.push(
+      'S.title=' + encodeURIComponent(info.title),
+      'S.eventLocation=' + encodeURIComponent(info.loc),
+      'S.description=' + encodeURIComponent(info.details),
+      'S.browser_fallback_url=' + encodeURIComponent(webUrl),
+      'end'
+    );
+    return parts.join(';');
   };
 
   /** Milliseconds until an event starts (viewer's local clock). */
