@@ -1,10 +1,11 @@
+
 {
   "name": "wedding-invitation-promenade",
   "version": "1.0.0",
   "description": "Interactive Promenade Placards Wedding Invitation Web Application",
-  "main": "server.js",
+  "main": "local-server.js",
   "scripts": {
-    "start": "node server.js"
+    "start": "node local-server.js"
   },
   "keywords": [
     "wedding-invitation",
